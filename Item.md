@@ -1,12 +1,11 @@
-# Items
 Before starting don't forget to put `#loader preinit` at the start of your script
 
-## Importing the package
+# Importing the package
 Importing will make things easier for you
 
 `import contentcreator.item.Item;`
 
-## Creating an 'Item'
+# Creating an 'Item'
 To create an item you need to do:
 
 `contentcreator.item.Item.create(String name);` [Static Method]

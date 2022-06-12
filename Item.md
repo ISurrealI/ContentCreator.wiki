@@ -56,50 +56,55 @@ item.register();
 None of these methods are static, and will return the respective Sub Item.
 ```
 # Item methods
-setUnlocalizedName(String unlocalizedName); // Sets the unlocalized name (for example: using "example_item" as 'unlocalizedName' will sets unlocalized name as "item.contentcreator.example_item". If it's not set it'll set it to the items unlocalized name [which is "item.contentcreator.<name>"] and if it's metadata is higher than 0 it'll set as "item.contentcreator.<name>.<metadata>")
+SubItem#setUnlocalizedName(String unlocalizedName); // Sets the unlocalized name (for example: using "example_item" as 'unlocalizedName' will sets unlocalized name as "item.contentcreator.example_item". If it's not set it'll set it to the items unlocalized name [which is "item.contentcreator.<name>"] and if it's metadata is higher than 0 it'll set as "item.contentcreator.<name>.<metadata>")
 
-setModelLocation(String modelName); // Sets model location, syntax: "<name>#<variant>". Adding "#<variant>" is optional and it will set it default as "#inventory".
+SubItem#setModelLocation(String model); // Like <model_name#inventory>
 
-setDestroySpeed(float speed); // Sets block destroy speed of the item
+SubItem#setDestroySpeed(float value); // Sets block break speed
 
-setXpRepair(float ratio); // Increment of xp needed to repair the item in anvil
+SubItem#setXpRepair(float value); // Sets experience increase ratio every time you repair it in anvil
 
-setContainerItem(IItemStack stack); // Sets container item. When it's crafted it'll return this item (e.g how buckets return empty buckets when you craft with them)
+SubItem#setContainerItem(IItemStack stack); // Sets itemstack it should give when it's used in a crafting recipe
 
-setEntityLifespan(int lifeTime); // Sets the time it'll take the item to despawn in world (based on tick, a second is 20 ticks)
+SubItem#setEntityLifeSpan(int time); // The time before item despawns
 
-setNoDestroyInCreative(); // Item can't destroy blocks in creative (like sword)
+SubItem#setTool(String tool, int harvestLevel, int durability, float breakSpeed, @Optional enchantability, @Optional double attackDamage, @Optional double attackSpeed); // A buggy way to set this itemstack as tool. It can have metadata too. Allowed values for "tool": axe, pickaxe, shovel, hoe
 
-setDamage(int damage); // Sets the max damage of the item and will set it as tool. It'll store damages inside it's nbt.
+SubItem#setMelee(int durability, double attackDamage, @Optional double attackSpeed, @Optional int enchantability); // Like swords
 
-setMaxStackSize(int size); // Sets item max stack size
+SubItem#setAttackDamage(double value); // Items attack damage
 
-addToolClass(String tool, int level); // Adds a tool class to item. (Vanilla ones are "pickaxe", "axe", "shovel")
+SubItem#setAttackSpeed(double value); // Items charging speed
 
-setContinueUsing(); // Block breaking won't get cancelled when item gets changed.
+SubItem#disableCreativeBlockDestroy(); // Item cannot break blocks, like swords
 
-setEnchantability(int enchantability); // How many enchants does this item can get (for example gold tools can get more enchants than diamond tools)
+SubItem#setMaxStackSize(int stackSize); // Items stack size
 
-setBeaconPayment(); // Item can be used in beacon
+SubItem#addToolClass(String toolClass, int toolLevel); // Adding a class to tool.
 
-setBurnTime(int burnTime); // Items burn time in furnace
+SubItem#setContinueUsing();
 
-setTooltip(String... tooltip); // Items tool tip
+SubItem#setEnchantability(int enchantability); // How many enchantment does item can take (i think)
 
-setOres(String... ores); // Ore Dict Entries of the item
+SubItem#setBeaconPayment(); // Like iron ingots or gold ingots etc.
 
-setRarity(String rarity); // Sets rarity, which changes item display name color (Allowed values: "common", "uncommon", "rare", "epic")
+SubItem#setBurnTime(int burnTime); // Furnace fuel value
 
-setEffect(); // Will add enchantment effect for item (like golden apples)
+SubItem#canDisableShield(); // Can break through shields like axes
 
-setMaxUseDuration(int duration); // Items use duration, most basic use will be for food items
+SubItem#setTooltip(String... tooltips); // Additional tooltips for item
 
-# Food Stuff
-setHealAmount(int amount); // Sets items replenish value. For example apples value is 4 (replenishes 2 "meats")
+SubItem#setOres(String... ores); // Ore dictionaries of item
 
-setSaturation(float amount); // Saturation is invisible value that slows down hunger (It's the yellow overlay in appleskin basically)
+SubItem#setRarity(String rarity); // Color change in name. Allowed values: common, uncommon, rare, epic
 
-setWolfsFavorite(); // Wolf can eat the item (like meats). Needs to have heal amount bigger than 0
+SubItem#setEffect(); // Will have enchantment effect like golden apples
 
-setAlwaysEdible(); // Like golden apples
+SubItem#setUseAction(String action); // Animation that will happen when item is used, like eating, drinking or bow animations. Allowed values: NONE, EAT, DRINK, BLOCK, BOW.
+
+SubItem#setMaxUseDuration(int duration); // Items use time before it ends (like how eating food takes time)
+
+SubItem.setHealAmount(int heal); // Food value
+
+SubItem.setSaturation(int value); // Invisible food value
 ```

@@ -1,110 +1,189 @@
-Before starting don't forget to put `#loader preinit` at the start of your script
+Before starting don't forget to add `#loader preinit` at the start of your script
 
-# Importing the package
-Importing will make things easier for you
-
+# Creating a basic item
+You might want to import the package
 `import contentcreator.item.Item;`
 
-# Creating an 'Item'
-To create an item you need to do:
-
-`contentcreator.item.Item.create(String name);` [Static Method]
-
-This will create a basic item and returns it. But it won't register the item. To register it you should put `.register()` at the end of it.
-
-Example: 
 ```
-Item.create("example_item").register();
-```
+// Don't forget to load it in preinit, nothing will happen if you don't set it.
+#loader preinit
 
-This will register a basic item, with no speciality whatsoever.
-
-**BUT** it's not limited to only creating items! You can add more specialities to items
-
-***
-
-# Sub Items
-Sub items are where the details start.
-
-## Importing the package
-Importing will make things easier for you
-
-`import contentcreator.item.SubItem;`
-
-## Creating and adding a 'Sub Item'
-To create a sub item you need to do:
-
-`contentcreator.item.Item.sub(int meta);` [Static Method]
-
-This will create a sub item and return it.
-
-To add a sub item to your item you need to do: 
-
-`Item.add(SubItem subItem);` [Non-Static Method, returns the item]
-
-Example:
-```
 import contentcreator.item.Item;
 
-var item as Item = Item.create("example_item");
-item.add(Item.sub(0));
-item.register();
+// To create the item: Item.create(String registryName);
+var example as Item = Item.create("example_item");
+
+// To register the item: Item#register();
+example.register();
 ```
 
-## Sub Item Methods
-### Basic Methods
-None of these methods are static, and will return the respective Sub Item.
+# Sub Items
+Basically, meta items.
+
+You might want to import the package
+import contentcreator.item.SubItem;
+
 ```
-# Item methods
-SubItem#setUnlocalizedName(String unlocalizedName); // Sets the unlocalized name (for example: using "example_item" as 'unlocalizedName' will sets unlocalized name as "item.contentcreator.example_item". If it's not set it'll set it to the items unlocalized name [which is "item.contentcreator.<name>"] and if it's metadata is higher than 0 it'll set as "item.contentcreator.<name>.<metadata>")
+// Don't forget to load it in preinit, nothing will happen if you don't set it.
+#loader preinit
 
-SubItem#setModelLocation(String model); // Like <model_name#inventory>
+import contentcreator.item.Item;
+import contentcreator.item.SubItem;
 
-SubItem#setDestroySpeed(float value); // Sets block break speed
+var example as Item = Item.create("example_item");
 
-SubItem#setXpRepair(float value); // Sets experience increase ratio every time you repair it in anvil
+// Item.sub() method generates sub item with 0 as meta value. Meta values should be different if you want to add more than one meta item.
+// You can use Item.sub(int meta) to generate items with different meta.
+var subItem as SubItem = Item.sub();
+subItems.setUnlocalizedName("among_us_sussy_item"); // sets unlocalized name to "item.contentcreator.among_us_sussy_item.name"
+subItem.setMaxStackSize(32); // sets max stack size to 32
 
-SubItem#setContainerItem(IItemStack stack); // Sets itemstack it should give when it's used in a crafting recipe
-
-SubItem#setEntityLifeSpan(int time); // The time before item despawns
-
-SubItem#setTool(String tool, int harvestLevel, int durability, float breakSpeed, @Optional enchantability, @Optional double attackDamage, @Optional double attackSpeed); // A buggy way to set this itemstack as tool. It can have metadata too. Allowed values for "tool": axe, pickaxe, shovel, hoe
-
-SubItem#setMelee(int durability, double attackDamage, @Optional double attackSpeed, @Optional int enchantability); // Like swords
-
-SubItem#setAttackDamage(double value); // Items attack damage
-
-SubItem#setAttackSpeed(double value); // Items charging speed
-
-SubItem#disableCreativeBlockDestroy(); // Item cannot break blocks, like swords
-
-SubItem#setMaxStackSize(int stackSize); // Items stack size
-
-SubItem#addToolClass(String toolClass, int toolLevel); // Adding a class to tool.
-
-SubItem#setContinueUsing();
-
-SubItem#setEnchantability(int enchantability); // How many enchantment does item can take (i think)
-
-SubItem#setBeaconPayment(); // Like iron ingots or gold ingots etc.
-
-SubItem#setBurnTime(int burnTime); // Furnace fuel value
-
-SubItem#canDisableShield(); // Can break through shields like axes
-
-SubItem#setTooltip(String... tooltips); // Additional tooltips for item
-
-SubItem#setOres(String... ores); // Ore dictionaries of item
-
-SubItem#setRarity(String rarity); // Color change in name. Allowed values: common, uncommon, rare, epic
-
-SubItem#setEffect(); // Will have enchantment effect like golden apples
-
-SubItem#setUseAction(String action); // Animation that will happen when item is used, like eating, drinking or bow animations. Allowed values: NONE, EAT, DRINK, BLOCK, BOW.
-
-SubItem#setMaxUseDuration(int duration); // Items use time before it ends (like how eating food takes time)
-
-SubItem.setHealAmount(int heal); // Food value
-
-SubItem.setSaturation(int value); // Invisible food value
+example.addItem(subItem).register(); // adds subItem to "example" item and registers it.
 ```
+
+## Sub item methods
+Stuffs like setting items max stack size, attack damage etc.
+
+```
+#loader preinit
+
+import contentcreator.item.Item;
+import contentcreator.item.SubItem;
+
+var subItem as SubItem = Item.sub();
+
+// Sets items unlocalized name. Not mandatory but kinda like "semi-mandatory"
+subItem.setUnlocalizedName("test_name"); // setUnlocalizedName(String unlocalizedName)
+
+// Sets items block destroy speed.
+subItem.setDestroySpeed(3.5F); // setDestroySpeed(float value)
+
+// Sets items xp increase ratio when you repair it in anvil.
+subItem.setXpRepair(1.5F); // setXpRepair(float ratio)
+
+// Sets itemscontainer item. e.g. filled buckets container item is empty bucket
+subItem.setContainerItem("minecraft:iron_ingot"); // setContainerItem(String registryName)
+
+// Sets items container item. e.g. filled buckets container item is empty bucket
+// WARNING: You should use this outside of preinit loader or use itemUtils.getItem(String registryName, @Optional int meta) method.
+subItem.setContainerItem(<minecraft:iron_ingot>); // setContainerItem(IItemStack stack)
+
+// Sets items entity lifespan
+subItem.setEntityLifespan(20 * 50 /* 50 seconds */); // setEntityLifespan(int ticks)
+
+// Sets item as tool.
+subItem.setTool("axe", 2, 250, 3.0F); // setTool(String toolClass, int toolLevel, int durability, float speed, @Optional int enchantability, @Optional double attackDamage, @Optional double attackSpeed)
+
+// Sets item as weapon
+subItem.setWeapon(250, 3.0F); // setWeapon(int durability, double attackDamage, @Optional double attackSpeed, @Optional int enchantability)
+
+// Sets items hit damage
+subItem.setAttackDamage(1.5F); // setAttackDamage(double value)
+
+// Sets items reload speed
+subItem.setAttackSpeed(-2.5F); // setAttackSpeed(double value)
+
+// Item can't break blocks in creative like how swords can't.
+subItem.disableCreativeBlockDestroy();
+
+// Sets items stack size
+subItem.setMaxStackSize(16); // setMaxStackSize(int size)
+
+// Self explanatory. You can add more than one tool class
+subItem.addToolClass("pickaxe", 2); // addToolClass(String tool, int level)
+
+subItem.continueUsing();
+
+// Sets how much enchantments can item get
+subItem.setEnchantability(15); // setEnchantability(int enchantability)
+
+// Item can be used in beacons like ingots and gems
+subItem.setBeaconPayment();
+
+// Items furnace fuel value
+subItem.setBurnTime(20 * 15 /* 15 seconds */); // setBurnTime(int ticks)
+
+// Item can disable shields like axes
+subItem.canDisableShield();
+
+// Sets items tooltip
+subItem.setTooltip("hi, i'm tooltip of sub item.", ":scream:"); // setTooltip(String... string)
+
+// Sets items ore entries
+subItem.setOres("ingotIron", "oreCopper", "logWood"); // setOres(String... ores)
+
+// Sets color of items name. Allowed values => common, uncommon, rare, epic
+subItem.setRarity("rare"); // setRarity(String name)
+
+// Adds enchantment effect like golden apple
+subItem.setEffect();
+
+// Use animation when item gets used. Should be used with setMaxUseDuration() method.
+// Allowed values => none, eat, drink, block, bow
+subItem.setUseAction("bow"); // setUseAction(String action)
+
+// Items food value. Sets item as food
+subItem.setHealAmount(5); // setHealAmount(int amount)
+
+// Items saturation value. It's like invisible food value
+subItem.setSaturation(3.5F); // setSaturation(float amount)
+
+// You can use it to heal wolfs. Should be used with setHealAmount() method.
+subItem.setWolfsFavorite();
+
+// You can always eat it, like golden apple. Should be food
+subItem.setAlwaysEdible();
+```
+
+### Advanced Methods
+addProperty(String name, IItemPropertyFunc func)
+setUnlocalizedName(IItemUnlocalizedNameFunc func)
+setItemUse(IItemUseFunc func)
+setDestroySpeed(IItemDestroySpeedFunc func)
+setXpRepair(IItemFloatStackFunc func)
+setBlockStartBreak(IItemBlockStartBreakFunc func)
+setUsingTick(IItemUsingTickFunc func)
+setLeftClickEntity(IItemLeftClickEntityFunc func)
+SubItem setContainerItem(IItemContainerItemFunc func)
+setEntityLifespan(IItemEntityLifespanFunc func)
+setCustomEntity(IItemCustomEntityFunc func)
+setEntityItemUpdate(IItemEntityItemUpdateFunc func)
+setEntitySwing(IItemEntitySwingFunc func)
+setItemDamageGetter(IItemIntStackFunc func)
+shouldShowDurabilityBar(IItemBooleanStackFunc func)
+setDurabilityDisplay(IItemDoubleStackFunc func)
+setDurabilityColor(IItemIntStackFunc func)
+setMaxDamageGetter(IItemIntStackFunc func)
+setDamageSetter(IItemSetDamageFunc func)
+setAttackDamage(IItemAttributeModifier func)
+setAttackSpeed(IItemAttributeModifier func)
+canDestroyInCreative(IItemDestroyCreative func)
+canHarvestBlock(IItemHarvestBlockFunc func)
+setMaxStackSize(IItemIntStackFunc func)
+causeReequipAnimation(IItemReequipAnimation func)
+causeBlockBreakReset(IItemBlockBreakResetFunc func)
+continueUsing(IItemContinueUsingFunc func)
+setCreatorModId(IItemStringStackFunc func)
+setEnchantability(IItemIntStackFunc func)
+canApplyEnchantment(IItemApplyEnchantmentTableFunc func)
+setBeaconPayment(IItemBooleanStackFunc func)
+setItemUseFirst(IItemUseFunc func)
+setItemCreated(IItemCreatedFunc func)
+setBurnTime(IItemIntStackFunc func)
+canDisableShield(IItemDisableShieldFunc func)
+setTooltip(IItemInformation func)
+setRarity(IItemStringStackFunc func)
+setEffect(IItemBooleanStackFunc func)
+setUseAction(IItemStringStackFunc func)
+setRightClick(IItemRightClick func)
+setHealAmount(IItemIntStackFunc func)
+setSaturation(IItemFloatStackFunc func)
+setWolfsFavorite(IItemBooleanStackFunc func)
+setAlwaysEdible(IItemBooleanStackFunc func)
+setUseFinish(IItemUseFinishFunc func)
+setEntityHit(IItemHitEntityFunc func)
+setEntityInteract(IItemInteractionEntityFunc func)
+setColor(IItemColorFunc func)
+setBlockDestroyed(IItemBlockDestroy func)
+setHighlightTip(IItemHighlightTip func)
+setPlayerDropped(IItemPlayerDrop func)

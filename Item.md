@@ -187,3 +187,5 @@ setColor(IItemColorFunc func)
 setBlockDestroyed(IItemBlockDestroy func)
 setHighlightTip(IItemHighlightTip func)
 setPlayerDropped(IItemPlayerDrop func)
+
+## Setting items texture and model

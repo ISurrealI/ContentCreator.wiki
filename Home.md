@@ -3,5 +3,5 @@ Content Creator makes you able to add Blocks, Items, Particles and all kinds of 
 You can make:
 * [Items](Item)
 * [Blocks](Block)
-* [Particles](Particle)
 * [Fluids](Fluid)
+* [Particles](Particle)

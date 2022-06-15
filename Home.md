@@ -4,3 +4,4 @@ You can make:
 * [Items](Item)
 * [Blocks](Block)
 * [Particles](Particle)
+* [Fluids](Fluid)

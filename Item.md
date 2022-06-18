@@ -41,10 +41,10 @@ subItem.setMaxStackSize(32); // sets max stack size to 32
 example.addItem(subItem).register(); // adds subItem to "example" item and registers it.
 ```
 
-You can reach to items like <ccitem:-registryName-:-unlocalizedName-> (Returns IItemStack)
-So if you want to reach **among_us_sussy_item** you can do like this: <ccitem:example_item:among_us_sussy_item>
+You can reach to items like `<ccitem:-registryName-:-unlocalizedName->` (Returns IItemStack)
+So if you want to reach **among_us_sussy_item** you can do like this: `<ccitem:example_item:among_us_sussy_item>`
 
-if you didn't specify unlocalized name it will use metadata instead (so if it's like 3rd sub item it should be <ccitem:example_item:3>).
+if you didn't specify unlocalized name it will use metadata instead (so if it's like 3rd sub item it should be `<ccitem:example_item:3>`).
 But specifying unlocalized name is always better.
 
 ## Sub item methods

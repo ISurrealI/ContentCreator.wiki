@@ -17,7 +17,7 @@ var exampleFluid as Fluid = Fluid.create("example_fluid"); // create(String regi
 
 // makes fluid placeable in world, you should choose lava or water material if you don't want to encounter issues
 // You can get IMaterial with bracket handler support this mod adds (e.g. <material:wood>) or like [this](https://docs.blamejared.com/1.12/en/Vanilla/Blocks/IMaterial).
-exampleFluid.addBlock(<material:lava>); // addBlock(crafttweaker.block.IMaterial material);
+exampleFluid.addBlock(<blockmaterial:lava>); // addBlock(crafttweaker.block.IMaterial material);
 
 // Adds bucket for fluid
 exampleFluid.addBucket();

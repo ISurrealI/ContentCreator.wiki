@@ -38,7 +38,7 @@ var subItem as SubItem = Item.sub();
 subItems.setUnlocalizedName("among_us_sussy_item"); // sets unlocalized name to "item.contentcreator.among_us_sussy_item.name"
 subItem.setMaxStackSize(32); // sets max stack size to 32
 
-example.addItem(subItem).register(); // adds subItem to "example" item and registers it.
+example.add(subItem).register(); // adds subItem to "example" item and registers it.
 ```
 
 You can reach to items like `<ccitem:-registryName-:-unlocalizedName->` (Returns IItemStack)
